@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADIUS // 2028 Music Festival</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #FFD600; color: #0D0D0D; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .ticker { background: #0D0D0D; color: #FFD600; font-weight: 800; padding: 0.7rem; text-align: center; font-size: 0.85rem; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; border-bottom: 3px solid #0D0D0D; }
+    .logo { font-family: 'Anton', sans-serif; font-size: 2rem; color: #0D0D0D; text-decoration: none; }
+    .btn { display: inline-block; background: #FF4D00; color: #FFFDF2; font-weight: 800; padding: 0.7rem 1.4rem; border: 3px solid #0D0D0D; border-radius: 10px; text-decoration: none; box-shadow: 4px 4px 0 #0D0D0D; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0D0D0D; }
+    .hero { padding: 4rem 5%; border-bottom: 3px solid #0D0D0D; text-align: center; }
+    .hero h1 { font-family: 'Anton', sans-serif; font-size: clamp(3.5rem, 10vw, 7.5rem); line-height: 0.95; margin: 1rem 0; }
+    .hero h1 span { color: #FF4D00; -webkit-text-stroke: 2px #0D0D0D; }
+    .section { padding: 4rem 5%; border-bottom: 3px solid #0D0D0D; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    
+    .card { 
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none; 
+      color: inherit; 
+      background: #FFFDF2; 
+      border: 3px solid #0D0D0D; 
+      border-radius: 18px; 
+      padding: 2rem; 
+      box-shadow: 6px 6px 0 #0D0D0D; 
+    }
+
+    .card-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #0D0D0D;
+      color: #FFD600;
+      font-weight: 800;
+      padding: 0.8rem 1rem;
+      border: 3px solid #0D0D0D;
+      border-radius: 10px;
+      margin-top: 1.5rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .card-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 #0D0D0D;
+      cursor: pointer;
+    }
+    .card-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .card.blue .card-btn {
+      background: #FFD600;
+      color: #0D0D0D;
+    }
+
+    .card.orange { background: #FF4D00; color: #FFFDF2; }
+    .card.blue { background: #1D4ED8; color: #FFFDF2; }
+    h2, h3 { font-family: 'Anton', sans-serif; letter-spacing: 0.5px; }
+    h2 { font-size: 3rem; }
+    h3 { font-size: 2rem; margin-bottom: 0.5rem; }
+    ul { list-style: none; font-weight: 800; line-height: 2; margin-top: 1rem; }
+    .footer { background: #0D0D0D; color: #FFD600; text-align: center; padding: 3rem 5%; }
+  </style>
+</head>
+<body>
+  <div class="ticker">☀ RADIUS MUSIC FESTIVAL 2028 • JULY 23–25 • RIVER ROCK ISLAND • EARLY BIRD PASSES ON SALE NOW</div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">RADIUS '28</a>
+    <a href="#tickets" class="btn">GET PASSES</a>
+  </nav>
+
+  <header class="hero">
+    <p><strong>JULY 23–25, 2028 • RIVER ROCK ISLAND</strong></p>
+    <h1>LOUD SUN.<br><span>GOOD VIBES.</span></h1>
+    <p style="margin-bottom: 2rem; font-weight: 700;">Three days of live indie, funk, house, and pop across four open-air stages.</p>
+    <a href="#tickets" class="btn">BUY 3-DAY PASSES</a>
+  </header>
+
+  <section class="section" style="background: #FFE44D;">
+    <h2>2028 LINEUP</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>FRIDAY • SOLAR FLARE</h3>
+          <ul>
+            <li>GLASS ANIMALS</li>
+            <li>KAYTRANADA</li>
+            <li>PARCELS</li>
+            <li>CHANNEL TRES</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card orange">
+        <div>
+          <h3>SATURDAY • THE ELECTRICS</h3>
+          <ul>
+            <li>TAME IMPALA</li>
+            <li>JUNGLE</li>
+            <li>DOM DOLLA</li>
+            <li>PINKPANTHERESS</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <h3>SUNDAY • GOLDEN HOUR</h3>
+          <ul>
+            <li>FRED AGAIN..</li>
+            <li>KHRUANGBIN</li>
+            <li>PEGGY GOU</li>
+            <li>DOMINIC FIKE</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tickets" class="section">
+    <h2>FESTIVAL PASSES</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>3-DAY GA — $249</h3>
+          <ul>
+            <li>✓ All 3 days & 4 stages</li>
+            <li>✓ Food truck village</li>
+            <li>✓ Free water stations</li>
+          </ul>
+        </div>
+        <a href="249Pass.html" class="card-btn">SELECT GA PASS →</a>
+      </div>
+      
+      <div class="card blue">
+        <div>
+          <h3>3-DAY VIP — $449</h3>
+          <ul>
+            <li>✓ Express VIP entry</li>
+            <li>✓ Shaded VIP lounge</li>
+            <li>✓ AC luxury restrooms</li>
+          </ul>
+        </div>
+        <a href="449Pass.html" class="card-btn">SELECT VIP PASS →</a>
+      </div>
+      
+      <div class="card">
+        <div>
+          <h3>ALL-ACCESS — $899</h3>
+          <ul>
+            <li>✓ Front-of-stage pits</li>
+            <li>✓ Complimentary drinks</li>
+            <li>✓ 2028 merch bundle</li>
+          </ul>
+        </div>
+        <a href="899Pass.html" class="card-btn">SELECT ALL-ACCESS →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <h3>RADIUS FESTIVAL 2028</h3>
+    <p>ALL AGES WELCOME • RAIN OR SHINE</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALL-ACCESS PASS // RADIUS 2028</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #FFD600; color: #0D0D0D; font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; border-bottom: 3px solid #0D0D0D; }
+    .logo { font-family: 'Anton', sans-serif; font-size: 2rem; color: #0D0D0D; text-decoration: none; }
+    .btn { display: inline-block; background: #FF4D00; color: #FFFDF2; font-weight: 800; padding: 0.7rem 1.4rem; border: 3px solid #0D0D0D; border-radius: 10px; text-decoration: none; box-shadow: 4px 4px 0 #0D0D0D; cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform 0.1s; }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #0D0D0D; }
+    .btn-back { background: #FFFDF2; color: #0D0D0D; }
+    .container { max-width: 960px; margin: 3rem auto; padding: 0 5%; flex: 1; width: 100%; }
+    .checkout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .card { background: #FFFDF2; border: 3px solid #0D0D0D; border-radius: 18px; padding: 2rem; box-shadow: 6px 6px 0 #0D0D0D; }
+    .card.orange { background: #FF4D00; color: #FFFDF2; }
+    h1, h2, h3 { font-family: 'Anton', sans-serif; letter-spacing: 0.5px; }
+    h1 { font-size: 3rem; line-height: 1; margin-bottom: 0.5rem; }
+    .price-tag { font-size: 2rem; font-weight: 800; color: #FFD600; margin-bottom: 1.5rem; }
+    ul { list-style: none; font-weight: 800; line-height: 2; border-top: 3px solid #0D0D0D; padding-top: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    label { display: block; font-weight: 800; margin-bottom: 0.4rem; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 0.8rem; border: 3px solid #0D0D0D; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 1rem; background: #FFFDF2; }
+    .summary-row { display: flex; justify-content: space-between; font-weight: 800; padding: 0.8rem 0; border-top: 3px solid #0D0D0D; margin-top: 1rem; font-size: 1.2rem; }
+    #confirmation { display: none; text-align: center; background: #4ADE80; }
+    .ticket-stub { background: #FFFDF2; border: 3px dashed #0D0D0D; border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+    .footer { background: #0D0D0D; color: #FFD600; text-align: center; padding: 2rem 5%; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">RADIUS '28</a>
+    <a href="index.html#tickets" class="btn btn-back">← BACK TO PASSES</a>
+  </nav>
+
+  <main class="container">
+    <div id="checkout-view" class="checkout-grid">
+      <!-- Pass Details -->
+      <div class="card orange">
+        <span style="background:#0D0D0D; color:#FFD600; padding:0.2rem 0.6rem; border-radius:6px; font-weight:800; font-size:0.8rem;">LIMITED EDITION</span>
+        <h1 style="margin-top:0.8rem;">ALL-ACCESS PASS</h1>
+        <div class="price-tag">$899.00 <span style="font-size:1rem; color:#FFFDF2;">/ pass</span></div>
+        <p style="font-weight:700; margin-bottom:1.5rem;">The ultimate RADIUS '28 experience with front-row viewing pits, open-bar perks, and exclusive artist-village access.</p>
+        <ul>
+          <li>✓ Front-of-stage viewing pits at all 4 stages</li>
+          <li>✓ Complimentary drinks in All-Access lounges</li>
+          <li>✓ Official 2028 limited merch bundle</li>
+          <li>✓ All VIP & GA amenities included</li>
+        </ul>
+      </div>
+
+      <!-- Checkout Form -->
+      <div class="card">
+        <h2 style="font-size:2.2rem; margin-bottom:1rem;">ALL-ACCESS CHECKOUT</h2>
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="qty">QUANTITY</label>
+            <select id="qty" onchange="updateTotal()">
+              <option value="1">1 All-Access Pass</option>
+              <option value="2">2 All-Access Passes</option>
+              <option value="3">3 All-Access Passes</option>
+              <option value="4">4 All-Access Passes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="name">FULL NAME</label>
+            <input type="text" id="name" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">EMAIL ADDRESS</label>
+            <input type="email" id="email" placeholder="jane@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="card">CARD NUMBER</label>
+            <input type="text" id="card" placeholder="5432 •••• •••• 8891" maxlength="19" required>
+          </div>
+          <div class="summary-row">
+            <span>TOTAL DUE:</span>
+            <span id="total-price">$899.00</span>
+          </div>
+          <button type="submit" class="btn" style="width:100%; margin-top:1rem; font-size:1.2rem;">COMPLETE ALL-ACCESS ORDER</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Ticket Bought Message -->
+    <div id="confirmation" class="card">
+      <h1 style="font-size:3.5rem;">ALL-ACCESS CONFIRMED!</h1>
+      <p style="font-weight:800; font-size:1.1rem; margin-top:0.5rem;">Your All-Access credentials & merch voucher have been sent to <strong id="conf-email"></strong>.</p>
+      <div class="ticket-stub">
+        <h3 style="font-size:1.8rem;">ORDER #<span id="order-id"></span></h3>
+        <p style="font-weight:800; margin-top:0.5rem;"><span id="conf-qty"></span>x ALL-ACCESS PASS • ATTENDEE: <span id="conf-name" style="text-transform:uppercase;"></span></p>
+        <p style="font-weight:700; margin-top:0.5rem; color:#FF4D00;">TOTAL PAID: <span id="conf-total"></span></p>
+      </div>
+      <a href="index.html" class="btn">RETURN TO FESTIVAL HOME</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <h3>RADIUS FESTIVAL 2028</h3>
+    <p>ALL AGES WELCOME • RAIN OR SHINE</p>
+  </footer>
+
+  <script>
+    const UNIT_PRICE = 899;
+    function updateTotal() {
+      const qty = document.getElementById('qty').value;
+      document.getElementById('total-price').textContent = '$' + (qty * UNIT_PRICE).toLocaleString() + '.00';
+    }
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const qty = document.getElementById('qty').value;
+      document.getElementById('conf-name').textContent = document.getElementById('name').value;
+      document.getElementById('conf-email').textContent = document.getElementById('email').value;
+      document.getElementById('conf-qty').textContent = qty;
+      document.getElementById('conf-total').textContent = '$' + (qty * UNIT_PRICE).toLocaleString() + '.00';
+      document.getElementById('order-id').textContent = 'AA-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('checkout-view').style.display = 'none';
+      document.getElementById('confirmation').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
